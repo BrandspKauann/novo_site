@@ -1,4 +1,6 @@
-/** Formspree — formulário “Fale com um especialista” (Hirayama Seguro de Crédito). */
+import { sendSpecialistOrNewsletter } from "../../site/assets/lead-submission.js";
+
+/** Envio de contato ou newsletter do Seguro de Crédito. */
 export const FORMSPREE_FORM_ENDPOINT = "https://formspree.io/f/xjgppnby";
 
 export type SubmitFormspreeResult = { ok: true } | { ok: false; message: string };
@@ -7,14 +9,7 @@ export async function submitToFormspree(
   payload: Record<string, unknown>,
 ): Promise<SubmitFormspreeResult> {
   try {
-    const res = await fetch(FORMSPREE_FORM_ENDPOINT, {
-      method: "POST",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(payload),
-    });
+    const res = await sendSpecialistOrNewsletter(FORMSPREE_FORM_ENDPOINT, payload);
     const data = (await res.json().catch(() => ({}))) as { error?: string };
     if (!res.ok) {
       const message =
@@ -25,6 +20,6 @@ export async function submitToFormspree(
     }
     return { ok: true };
   } catch {
-    return { ok: false, message: "Falha de conexão. Verifique a internet." };
+    return { ok: false, message: "Não foi possível confirmar o envio. Tente de novo ou fale pelo WhatsApp." };
   }
 }
