@@ -20,7 +20,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { SITE_ID } from "@/config/site";
-import { submitToFormspree } from "@/config/formspree";
+import { submitLead } from "@/config/lead-delivery";
 import { toast } from "@/components/ui/sonner";
 import { Loader2, Mail, User } from "lucide-react";
 
@@ -64,7 +64,6 @@ export function NewsletterSubscribeDialog({
 
   async function onSubmit(data: NewsletterFormValues) {
     const payload = {
-      _subject: `[Site] Newsletter — ${data.fullName} (${SITE_ID})`,
       site_id: SITE_ID,
       full_name: data.fullName,
       email: data.email,
@@ -73,7 +72,7 @@ export function NewsletterSubscribeDialog({
       message: "Inscrição para receber conteúdos exclusivos.",
     };
 
-    const result = await submitToFormspree(payload);
+    const result = await submitLead(payload);
 
     if (!result.ok) {
       toast.error(result.message);

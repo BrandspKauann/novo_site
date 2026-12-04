@@ -29,7 +29,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { SITE_ID } from "@/config/site";
-import { submitToFormspree } from "@/config/formspree";
+import { submitLead } from "@/config/lead-delivery";
 import { toast } from "@/components/ui/sonner";
 import { Building2, Loader2, MessageSquareText, Send, User } from "lucide-react";
 
@@ -111,7 +111,7 @@ export function SpecialistContactDialog({ open, onOpenChange, source }: Speciali
       consent_accepted: data.consent,
     };
 
-    const result = await submitToFormspree(payload);
+    const result = await submitLead(payload);
     if (!result.ok) {
       toast.error(result.message);
       return;

@@ -1,7 +1,7 @@
 import { sendCreditLead } from './lead-submission.js';
 export function leadPayload(form,url){
  const data=Object.fromEntries(new FormData(form));
- const u=new URL(url);return {...data,_subject:'[Hirayama] Diagnóstico de cobrança B2B',site_id:'seguros-de-credito',interest:'cobranca-b2b',source:'landing-cobranca',page_origin:u.origin+u.pathname,...Object.fromEntries(['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].map(k=>[k,u.searchParams.get(k)||'']))};
+ const u=new URL(url);return {...data,site_id:'seguros-de-credito',interest:'cobranca-b2b',source:'landing-cobranca',page_origin:u.origin+u.pathname};
 }
 export function sendLead(payload,request=fetch){
  return sendCreditLead('diagnostico_cobranca_b2b',payload,request);
