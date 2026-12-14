@@ -1,3 +1,4 @@
+import { applySearch, syncReact } from './apply-search.mjs';
 import { cp, rm } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,3 +20,6 @@ await cp(siteDir, distDir, { recursive: true });
 await connectSpecialistForm(distDir);
 
 console.log(`Static site copied to ${distDir}`);
+
+applySearch(distDir);
+syncReact(distDir);

@@ -1,0 +1,75 @@
+{
+  "/": {
+    "title": "Seguro de crédito empresarial | Cotação para vendas a prazo",
+    "description": "Sua empresa vende a prazo para outras empresas? Avalie o risco por comprador, compare limites e solicite uma cotação para a carteira de recebíveis.",
+    "heading": "Seguro de crédito para vendas entre empresas"
+  },
+  "/conteudo": {
+    "title": "Crédito e cobrança B2B: guias para o financeiro",
+    "description": "Consulte análises sobre limites por comprador, atrasos de pagamento e decisões de venda a prazo.",
+    "heading": "Guias de crédito e cobrança empresarial"
+  },
+  "/solucoes/seguro-de-credito": {
+    "title": "Seguro de crédito B2B: como cotar sua carteira de clientes",
+    "description": "Reúna faturamento a prazo, principais compradores e vencimentos para discutir limites, condições e alcance da apólice.",
+    "heading": "Como proteger os recebíveis da sua empresa"
+  },
+  "/solucoes/consulta-de-dados-empresariais": {
+    "title": "Consulta de CNPJ para venda a prazo | Análise de crédito",
+    "description": "Avalie o histórico da empresa compradora antes de liberar um pedido ou ampliar o limite comercial.",
+    "heading": "Consulta empresarial antes de vender a prazo"
+  },
+  "/solucoes/cobranca-de-divida": {
+    "title": "Cobrança de dívidas empresariais no Brasil e no exterior",
+    "description": "Apresente os títulos vencidos para análise. Acompanhe a cobrança pelo painel da consultoria e conheça o modelo de remuneração por êxito.",
+    "heading": "Cobrança de dívidas entre empresas"
+  },
+  "/conteudo/contas-a-receber-recesso-cobranca-b2b": {
+    "title": "Recebíveis no recesso: como organizar a cobrança B2B",
+    "description": "Antecipe os vencimentos que coincidem com férias de compradores e defina responsáveis pela cobrança."
+  },
+  "/conteudo/analise-empresas-dados-empresariais": {
+    "title": "Como analisar uma empresa antes da primeira venda a prazo",
+    "description": "Confira os dados do comprador e o valor do pedido antes de propor um limite comercial."
+  },
+  "/conteudo/cliente-recuperacao-judicial-recebiveis-novas-vendas": {
+    "title": "Cliente em recuperação judicial: como rever novos pedidos",
+    "description": "Separe recebíveis antigos de novas solicitações para orientar a conversa entre financeiro, comercial e jurídico."
+  },
+  "/conteudo/cobranca-internacional-devedor-exterior": {
+    "title": "Cobrança no exterior: como organizar uma dívida de exportação",
+    "description": "Reúna documentos da venda, comprovantes de entrega e histórico de negociação com o comprador estrangeiro."
+  },
+  "/conteudo/concentracao-recebiveis-por-cliente-vendas-b2b": {
+    "title": "Concentração de recebíveis: quanto depende de um cliente?",
+    "description": "Some faturas abertas e pedidos previstos para medir a exposição aos principais compradores da carteira."
+  },
+  "/conteudo/desconto-vista-venda-prazo-margem-risco-b2b": {
+    "title": "Desconto à vista ou prazo maior para o cliente B2B?",
+    "description": "Compare o impacto comercial de oferecer desconto com o prazo de recebimento e a margem da venda."
+  },
+  "/conteudo/entrega-parcelada-venda-b2b-protecao-recebiveis": {
+    "title": "Venda B2B em entregas parciais: como rever a exposição",
+    "description": "Acompanhe o saldo a receber a cada remessa antes de autorizar a próxima entrega ao comprador."
+  },
+  "/conteudo/inadimplencia-b2b-como-agir": {
+    "title": "Fatura B2B vencida: como iniciar a cobrança com o cliente",
+    "description": "Confira o motivo do atraso e organize o histórico de contatos antes de negociar um novo vencimento."
+  },
+  "/conteudo/monitoramento-continuo-carteira-empresas": {
+    "title": "Monitoramento de clientes B2B: quando rever o crédito",
+    "description": "Compare o comportamento recente de pagamento com o limite concedido na primeira compra."
+  },
+  "/conteudo/pedido-fim-ano-acima-limite-credito-cliente": {
+    "title": "Pedido de fim de ano acima do limite: como negociar",
+    "description": "Confira as faturas que ainda vão vencer e as condições de entrega antes de liberar o pedido adicional."
+  },
+  "/conteudo/seguro-credito-protege-caixa": {
+    "title": "Seguro de crédito: o que acontece quando o cliente atrasa?",
+    "description": "Conheça os pontos da apólice que orientam a comunicação do atraso e a análise de eventual indenização."
+  },
+  "/conteudo/vender-prazo-seguranca-limite-credito": {
+    "title": "Limite de crédito e apólice: como conferir antes da venda",
+    "description": "Compare o pedido com a exposição acumulada e verifique as condições da apólice para aquele comprador."
+  }
+}
