@@ -52,6 +52,9 @@ export async function generateSeoShells() {
     const expression = /<div id="root">(?:<main data-seo-shell[\s\S]*?<\/main>)?<\/div>/;
     if (!expression.test(html)) throw new Error(`Missing known React root in ${page.path}`);
     html = html.replace(expression, shell);
+    if (!html.includes('src="/assets/credit-quote.js"')) {
+      html = html.replace('</head>', '  <script defer src="/assets/credit-quote.js"></script>\n  </head>');
+    }
     await fs.writeFile(file, html);
   }
 }
