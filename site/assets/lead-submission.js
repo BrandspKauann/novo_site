@@ -61,8 +61,10 @@ export async function sendCreditLead(formId, fields, request = fetch) {
     body: JSON.stringify({ formId, submissionId: attempt.id, fields: lead }),
   });
   if (!response.ok || (await response.json().catch(() => null))?.accepted !== true) {
+    globalThis.dispatchEvent?.(new CustomEvent('hirayama:receipt', { detail: 'error' }));
     throw new Error('Envio não confirmado');
   }
+  globalThis.dispatchEvent?.(new CustomEvent('hirayama:receipt', { detail: 'ok' }));
   if (pending.get(formId) === attempt) pending.delete(formId);
   return true;
 }
