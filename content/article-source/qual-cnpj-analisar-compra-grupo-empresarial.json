@@ -1,0 +1,49 @@
+{
+  "id": "weekly-20261223-cnpj-grupo-empresarial",
+  "slug": "qual-cnpj-analisar-compra-grupo-empresarial",
+  "title": "Qual CNPJ analisar quando outra empresa do grupo faz a compra?",
+  "description": "Quem vai pagar quando o pedido, a nota e a entrega indicam empresas diferentes?",
+  "category": "Vendas a prazo",
+  "image_url": "/assets/blog/qual-cnpj-analisar-compra-grupo-empresarial.webp",
+  "image_alt": "Dois profissionais conferem o pedido na prancheta junto a caixas no centro de distribuição.",
+  "content": "Há anos, a empresa A compra componentes a prazo e paga em dia. Agora, o comprador pede que a nota saia em nome da empresa B, do mesmo grupo. Neste exemplo fictício, a equipe de crédito precisa identificar quem assume a dívida. Se for B, é o CNPJ de B que deve passar pela análise antes da liberação do pedido.\n\n## O endereço da entrega é só uma pista\n\nConfira a **ordem de compra e a proposta aceita**. Peça ao comprador que confirme por escrito a razão social e o CNPJ de quem compra, o estabelecimento que recebe a mercadoria e quem fará o pagamento. Uma central de contas a pagar pode executar a transferência por várias empresas do grupo.\n\nSe a ordem ainda indica A e o pedido de faturamento menciona B, leve a divergência às áreas de contratos e fiscal antes de emitir a nota. Peça a correção dos documentos que estiverem em desacordo com a operação confirmada.\n\n## Mudou a empresa ou apenas o estabelecimento?\n\nSegundo a Receita Federal, a matriz e suas filiais têm em comum **as oito primeiras posições do CNPJ**, a chamada raiz. Compare as duas inscrições e confira a razão social e a situação cadastral no serviço Consultar CNPJ. Assim, a equipe distingue uma entrega em outra filial da entrada de uma nova empresa na negociação.\n\nSe B assumir a compra, levante os pedidos, os pagamentos e os títulos em aberto de B. Caso seja a primeira venda para essa empresa, registre que ainda não há histórico próprio. Mantenha também o total a receber do grupo para medir quanto ficará concentrado nele com o novo pedido.\n\n### Quatro perguntas antes de faturar o pedido\n\n| Papel na venda | O que confirmar por escrito |\n| --- | --- |\n| Compra | Qual empresa aparece no pedido e na proposta aceita? |\n| Faturamento | A razão social e o CNPJ indicados para a nota coincidem com os do pedido? |\n| Entrega | Qual unidade vai receber a mercadoria e em que endereço? |\n| Pagamento | Quem assume o compromisso de pagar e quem processa o pagamento? |\n\n## O limite aprovado para A vale para B?\n\nAntes de estender a B o prazo concedido a A, confira **a quem se aplica o limite aprovado** e peça à área de crédito que reavalie o pedido. No seguro de crédito interno, a Susep identifica o devedor como a origem do risco. Se a venda envolver seguro, confira na apólice e com a corretora como se aplicam as condições e os limites ao novo comprador. Guarde a resposta junto ao pedido.",
+  "created_at": "2026-12-23T18:10:30Z",
+  "updated_at": "2026-12-23T18:10:30Z",
+  "published": true,
+  "read_time": "2 min",
+  "seo_title": "Qual CNPJ analisar na venda a prazo para um grupo empresarial?",
+  "seo_description": "Veja como distinguir comprador, pagador e unidade de entrega antes de repetir o limite de crédito em um pedido B2B com outro CNPJ.",
+  "editorial": {
+    "emphasis": "outra empresa do grupo faz a compra?",
+    "cta": {
+      "title": "O pedido veio de um CNPJ novo para a sua equipe?",
+      "text": "Conheça a consulta de dados empresariais da Hirayama para verificar o cadastro do comprador antes de vender a prazo.",
+      "label": "Ver a consulta empresarial",
+      "url": "https://www.segurosdecredito.com.br/solucoes/consulta-de-dados-empresariais"
+    },
+    "sources": [
+      {
+        "label": "Receita Federal · Consultar CNPJ, atualização de 29/07/2026",
+        "url": "https://www.gov.br/pt-br/servicos/consultar-cadastro-nacional-de-pessoas-juridicas"
+      },
+      {
+        "label": "Receita Federal · CNPJ alfanumérico, pergunta 23 sobre matriz e filial, atualização de 09/04/2026",
+        "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/cnpj/cnpj-alfanumerico.pdf#page=8"
+      },
+      {
+        "label": "Susep · Seguro de Crédito Interno, atualização de 13/12/2024",
+        "url": "https://www.gov.br/susep/pt-br/copy_of_planos-e-produtos/seguros/seguro-de-credito-interno"
+      }
+    ],
+    "related": [
+      {
+        "label": "Como analisar uma empresa antes de fechar negócio",
+        "url": "https://www.segurosdecredito.com.br/conteudo/analise-empresas-dados-empresariais"
+      },
+      {
+        "label": "Como avaliar a concentração de recebíveis por cliente",
+        "url": "https://www.segurosdecredito.com.br/conteudo/concentracao-recebiveis-por-cliente-vendas-b2b"
+      }
+    ]
+  }
+}

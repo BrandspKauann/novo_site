@@ -225,6 +225,54 @@ function renderMarkdown(markdown = "") {
   return blocks.filter(Boolean).join("\n");
 }
 
+function buildEditorialFeature(article, bodyHtml) {
+  const { emphasis, sources, related, cta } = article.editorial;
+  const headline = article.title.endsWith(emphasis)
+    ? escapeHtml(article.title.slice(0, -emphasis.length)) + "<em>" + escapeHtml(emphasis) + "</em>"
+    : escapeHtml(article.title);
+  const links = (items) => items.map(({ url, label }) =>
+    `<a href="${escapeHtml(url)}">${escapeHtml(label)}</a>`
+  ).join("\n");
+  const index = article.content.split("\n").filter(line => line.startsWith("## ")).map(line => {
+    const heading = line.slice(3).trim();
+    return `<li><a href="#${slugifyAnchor(heading)}">${escapeHtml(heading)}</a></li>`;
+  }).join("\n");
+
+  return `<main class="feature">
+    <article>
+      <header class="feature-cover">
+        <img src="${escapeHtml(article.image_url)}" alt="${escapeHtml(article.image_alt)}" width="1600" height="900" fetchpriority="high">
+        <div class="feature-wrap">
+          <div class="feature-label">${escapeHtml(article.category)}</div>
+          <h1>${headline}</h1>
+          <div class="feature-byline">Por Hirayama Seguros · ${escapeHtml(article.read_time)} de leitura<br>
+            <time datetime="${escapeHtml(article.created_at)}">${escapeHtml(formatDate(article.created_at))}</time></div>
+        </div>
+      </header>
+      <div class="feature-wrap feature-grid">
+        <div class="article-body">
+          <p class="feature-deck">${escapeHtml(article.description)}</p>
+          ${bodyHtml}
+          <section class="feature-links"><h3>Fontes consultadas</h3>${links(sources)}</section>
+          <small>Imagem ilustrativa gerada por IA.</small>
+        </div>
+        <aside>
+          <div class="feature-tools">
+            <nav aria-label="Neste artigo"><h2>Neste artigo</h2><ol>${index}</ol></nav>
+            <section class="feature-offer">
+              <h2>${escapeHtml(cta.title)}</h2>
+              <p>${escapeHtml(cta.text)}</p>
+              <a href="${escapeHtml(cta.url)}">${escapeHtml(cta.label)} →</a>
+            </section>
+            <section class="feature-links"><h3>Leituras relacionadas</h3>${links(related)}</section>
+          </div>
+        </aside>
+      </div>
+    </article>
+    <div class="feature-wrap feature-back"><a href="/conteudo">← Ver todos os artigos</a></div>
+  </main>`;
+}
+
 function buildArticlePage(article, relatedArticles) {
   const canonical = `${siteUrl}/conteudo/${article.slug}`;
   const title = article.seo_title?.trim() || article.title;
@@ -261,6 +309,7 @@ function buildArticlePage(article, relatedArticles) {
     author: { "@type": "Organization", name: "Hirayama Seguros" },
     publisher: { "@type": "Organization", name: "Hirayama Seguros" },
     articleSection: article.category,
+    ...(article.editorial ? { citation: article.editorial.sources.map(({url}) => url), inLanguage: "pt-BR" } : {}),
     ...(article.image_url ? { image: `${siteUrl}${article.image_url}` } : {}),
   };
 
@@ -290,7 +339,10 @@ function buildArticlePage(article, relatedArticles) {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(title)}" />
     <meta name="twitter:description" content="${escapeHtml(description)}" />
-    <style>${sharedStyles}</style>
+    <style>${sharedStyles}</style>${article.editorial ? `
+    <link rel="stylesheet" href="/assets/editorial-feature.css">
+    <meta property="og:image:alt" content="${escapeHtml(article.image_alt)}" />
+    <meta property="og:locale" content="pt_BR" />` : ""}
     <script type="application/ld+json">${JSON.stringify(ldJson)}</script>
   </head>
   <body>
@@ -307,7 +359,7 @@ function buildArticlePage(article, relatedArticles) {
         </nav>
       </div>
     </header>
-    <main class="page">
+    ${article.editorial ? buildEditorialFeature(article, bodyHtml) : `<main class="page">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="/">Início</a>
@@ -335,7 +387,7 @@ function buildArticlePage(article, relatedArticles) {
         </article>
         ${relatedHtml}
       </div>
-    </main>
+    </main>`}
   </body>
 </html>`;
 }
