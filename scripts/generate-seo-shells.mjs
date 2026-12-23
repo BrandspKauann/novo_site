@@ -23,6 +23,12 @@ export const seoPages = [
     detail: 'A análise considera os documentos, o devedor e o estágio da cobrança. Condições e possibilidade de recuperação precisam ser avaliadas no caso concreto; não há promessa de recebimento.' },
 ];
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+const images = {
+  '': ['hero-credit-insurance-ukzPPSuz.jpg', 3586, 2016, 'Fachadas de prédios comerciais vistas de baixo'],
+  'solucoes/seguro-de-credito/': ['protection-icon-B5udDqW1.jpg', 512, 512, 'Escudo com símbolo monetário'],
+  'solucoes/consulta-de-dados-empresariais/': ['intelligence-icon-BcYtz7Pa.jpg', 512, 512, 'Globo azul sobre fundo claro'],
+};
+
 export async function generateSeoShells() {
   for (const page of seoPages) {
     if(page.path === 'solucoes/cobranca-de-divida/') continue;
@@ -34,6 +40,18 @@ export async function generateSeoShells() {
       .replace(/<meta (name|property)="(description|og:description|twitter:description)" content="[^"]*"\s*\/?>/gi, (_, kind, key) => `<meta ${kind}="${key}" content="${escape(page.description)}" />`)
       .replace(/<link rel="canonical" href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${canonical}" />`)
       .replace(/<meta property="og:url" content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${canonical}" />`);
+    const [image, width, height, alt] = images[page.path];
+    await fs.access(new URL('assets/' + image, root));
+    const values = {
+      'og:image': origin + '/assets/' + image, 'twitter:image': origin + '/assets/' + image,
+      'og:image:width': width, 'og:image:height': height,
+      'og:image:alt': alt, 'twitter:image:alt': alt,
+    };
+    html = html.replace(/<meta (name|property)="((?:og|twitter):image(?::\w+)?)" content="[^"]*"\s*\/?>/gi,
+      (tag, kind, key) => Object.hasOwn(values,key) ? `<meta ${kind}="${key}" content="${values[key]}" />` : tag);
+    if (!html.includes('href="/assets/credit-mobile.css"')) {
+      html = html.replace('</head>', '<link rel="stylesheet" href="/assets/credit-mobile.css">\n  </head>');
+    }
     // Visible to every visitor until React mounts; never bot-specific or hidden.
     const shell = `<div id="root"><main data-seo-shell style="max-width:72rem;margin:0 auto;padding:3rem 1.25rem;font-family:system-ui,sans-serif;color:#052e5c;line-height:1.7">
       <a href="/">Seguros de Crédito · Hirayama</a>

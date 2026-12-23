@@ -2,13 +2,12 @@ import { Button } from "./ui/button";
 import { useSpecialistContact } from "@/contexts/SpecialistContactContext";
 import { Mail, Phone, MapPin, ArrowRight } from "lucide-react";
 import AnimatedSection from "./AnimatedSection";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { PRODUCTS } from "@/config/products";
 
 const Footer = () => {
   const { openSpecialistForm } = useSpecialistContact();
   const whatsappLink = "https://wa.link/d3f6ih";
-  const navigate = useNavigate();
   const location = useLocation();
 
   const scrollToSection = (href: string) => {
@@ -114,12 +113,12 @@ const Footer = () => {
               <ul className="space-y-3 sm:space-y-4">
                 {PRODUCTS.map((product) => (
                   <li key={product.slug}>
-                    <button
-                      onClick={() => navigate(`/solucoes/${product.slug}`)}
+                    <a
+                      href={`/solucoes/${product.slug}`}
                       className="text-primary-foreground/80 hover:text-secondary transition-colors text-sm sm:text-base text-left"
                     >
                       {product.navLabel}
-                    </button>
+                    </a>
                   </li>
                 ))}
               </ul>

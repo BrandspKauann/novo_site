@@ -4,7 +4,6 @@ import { Phone, ArrowRight } from "lucide-react";
 import AnimatedSection from "./AnimatedSection";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { useSpecialistContact } from "@/contexts/SpecialistContactContext";
-import { useNavigate } from "react-router-dom";
 import { PRODUCTS } from "@/config/products";
 
 const services = [
@@ -27,7 +26,6 @@ const services = [
 
 const ServicesSection = () => {
   const { openSpecialistForm } = useSpecialistContact();
-  const navigate = useNavigate();
   const { elementRef: ctaRef, isVisible: ctaVisible } = useScrollAnimation({
     triggerOnce: false,
   });
@@ -87,9 +85,11 @@ const ServicesSection = () => {
                   <Button
                     variant="secondary"
                     className="w-full shadow-md hover:shadow-lg group/btn"
-                    onClick={() => navigate(`/solucoes/${service.slug}`)}
+                    asChild
                   >
-                    Saiba mais
+                    <a href={`/solucoes/${service.slug}`}>
+                      Saiba mais
+                    </a>
                   </Button>
                 </CardContent>
               </Card>
@@ -123,10 +123,12 @@ const ServicesSection = () => {
                 variant="outline"
                 size="lg"
                 className="border-white/70 bg-white/5 text-white hover:bg-white/10"
-                onClick={() => navigate("/solucoes/seguro-de-credito")}
+                asChild
               >
-                Ver exemplo de solução
-                <ArrowRight className="ml-2 h-4 w-4" />
+                <a href="/solucoes/seguro-de-credito">
+                  Ver exemplo de solução
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </a>
               </Button>
             </div>
           </div>

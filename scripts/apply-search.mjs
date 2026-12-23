@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { syncSearchNavigation } from './search-navigation.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -63,5 +64,5 @@ export function syncReact(dist) {
   }
   js=js.replace('children:"Empresarial"})]}),v.jsx("p"','children:"para vendas entre empresas"})]}),v.jsx("p"')
     .replace(/children:"Experiência Hirayama: relacionamento com mais de 124 CNPJs\.[^"]*"/,'children:'+JSON.stringify(copy['/'].description));
-  fs.writeFileSync(bundle,js);
+  fs.writeFileSync(bundle,syncSearchNavigation(js));
 }

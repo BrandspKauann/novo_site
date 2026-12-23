@@ -24,7 +24,7 @@ const ProductDetail = () => {
   );
 
   useStaticPageMeta({
-    title: product ? `${product.seoTitle} | Hirayama Seguros` : "Soluções | Hirayama Seguros",
+    title: product ? product.seoTitle : "Soluções | Hirayama Seguros",
     description: product ? product.seoDescription : "Conheça as soluções da Hirayama Seguros.",
     canonicalPath: product ? `/solucoes/${product.slug}` : "/solucoes",
     image: product?.image,
@@ -206,10 +206,12 @@ const ProductDetail = () => {
                       <Button
                         variant="outline"
                         className="w-full min-h-12 whitespace-normal text-center leading-5"
-                        onClick={() => navigate("/conteudo")}
+                        asChild
                       >
-                        <span className="flex-1">Ver conteúdos relacionados</span>
-                        <ArrowRight className="ml-2 h-4 w-4 shrink-0" />
+                        <a href="/conteudo">
+                          <span className="flex-1">Ver conteúdos relacionados</span>
+                          <ArrowRight className="ml-2 h-4 w-4 shrink-0" />
+                        </a>
                       </Button>
                     </div>
                   </CardContent>
@@ -224,16 +226,16 @@ const ProductDetail = () => {
                     </p>
                     <div className="space-y-4">
                       {otherProducts.slice(0, 1).map((item) => (
-                        <button
+                        <a
                           key={item.slug}
-                          onClick={() => navigate(`/solucoes/${item.slug}`)}
-                          className="w-full rounded-2xl border border-border/50 p-4 text-left transition-colors hover:bg-muted/40"
+                          href={`/solucoes/${item.slug}`}
+                          className="block w-full rounded-2xl border border-border/50 p-4 text-left transition-colors hover:bg-muted/40"
                         >
                           <h4 className="text-base font-semibold text-foreground">{item.shortTitle}</h4>
                           <p className="mt-2 text-sm leading-6 text-muted-foreground">
                             {item.cardDescription}
                           </p>
-                        </button>
+                        </a>
                       ))}
                     </div>
                   </CardContent>

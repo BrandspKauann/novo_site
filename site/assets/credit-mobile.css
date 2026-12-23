@@ -1,0 +1,39 @@
+@media (max-width: 800px) {
+  /* Keep the longest action label inside the chart card on small phones. */
+  #cenarios .grid > * {
+    min-width: 0;
+  }
+
+  #cenarios .flex-wrap > :is(button, a) {
+    max-width: 100%;
+    height: auto;
+    min-height: 44px;
+    padding-block: 0.5rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* The four social actions follow the footer in the React tree. */
+  #root > .fixed.bottom-6.right-6.flex-col {
+    position: static;
+    z-index: auto;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 1rem calc(1.25rem + env(safe-area-inset-bottom));
+    background: hsl(var(--primary));
+  }
+
+  #root > .fixed.bottom-6.right-6.flex-col > button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  body > .collection-mobile {
+    position: static;
+    width: fit-content;
+    max-width: calc(100% - 2rem);
+    margin: 1rem auto calc(1rem + env(safe-area-inset-bottom));
+    text-align: center;
+  }
+}

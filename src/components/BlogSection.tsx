@@ -106,10 +106,12 @@ const BlogSection = () => {
               <Button
                 variant="outline"
                 size="lg"
-                onClick={() => navigate("/conteudo")}
+                asChild
                 className="h-12 border-2 border-trust-blue/45 px-8 text-base font-semibold text-trust-blue hover:bg-trust-blue/10 hover:text-trust-blue sm:h-14 sm:px-10 sm:text-lg dark:hover:bg-trust-blue/20"
               >
-                Ver todos os conteúdos
+                <a href="/conteudo">
+                  Ver todos os conteúdos
+                </a>
               </Button>
             </div>
           </>

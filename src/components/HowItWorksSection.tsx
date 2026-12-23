@@ -1,7 +1,6 @@
 import { Button } from "./ui/button";
 import { ArrowRight } from "lucide-react";
 import AnimatedSection from "./AnimatedSection";
-import { useNavigate } from "react-router-dom";
 
 const scenarios = [
   {
@@ -64,7 +63,6 @@ const scenarioChart = [
 ];
 
 const HowItWorksSection = () => {
-  const navigate = useNavigate();
 
   return (
     <section id="cenarios" className="py-14 sm:py-16 md:py-20 lg:py-24 bg-background">
@@ -100,11 +98,10 @@ const HowItWorksSection = () => {
 
                 <div className="space-y-4">
                   {scenarioChart.map((item) => (
-                    <button
+                    <a
                       key={item.phase}
-                      type="button"
-                      onClick={() => navigate(item.href)}
-                      className="w-full text-left group"
+                      href={item.href}
+                      className="block w-full text-left group"
                     >
                       <div className="mb-1 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                         <span>{item.phase}</span>
@@ -117,7 +114,7 @@ const HowItWorksSection = () => {
                         />
                       </div>
                       <p className="mt-2 text-sm font-medium text-foreground/90">{item.focus}</p>
-                    </button>
+                    </a>
                   ))}
                 </div>
               </div>
@@ -140,11 +137,13 @@ const HowItWorksSection = () => {
                       key={scenario.href}
                       variant="outline"
                       size="sm"
-                      onClick={() => navigate(scenario.href)}
+                      asChild
                       className="group/btn"
                     >
-                      {scenario.cta}
-                      <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
+                      <a href={scenario.href}>
+                        {scenario.cta}
+                        <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
+                      </a>
                     </Button>
                   ))}
                 </div>
