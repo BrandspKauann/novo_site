@@ -2,11 +2,9 @@ import fs from 'node:fs/promises';
 
 const root = new URL('../site/', import.meta.url);
 const origin = 'https://www.segurosdecredito.com.br';
+const home = JSON.parse(await fs.readFile(new URL('./search-copy.json', import.meta.url), 'utf8'))['/'];
 export const seoPages = [
-  { path: '', title: 'Faça uma cotação gratuita agora | Seguro de crédito empresarial',
-    description: 'Conheça seu comprador, avalie a exposição e proteja os recebíveis. Seguro de crédito e cobrança B2B com análise de perfil e acompanhamento próximo da Hirayama.',
-    heading: 'Relações comerciais sólidas começam por decisões bem informadas',
-    intro: 'Experiência Hirayama: relacionamento com mais de 124 CNPJs. Escuta, análise e acompanhamento para decisões empresariais. Conheça o comprador antes de assumir a exposição e avalie a proteção dos recebíveis. Seguro e serviços sujeitos a proposta.',
+  { path: '', ...home, intro: home.description,
     detail: 'Compare as soluções conforme o momento da operação: consulta de dados empresariais antes da venda, seguro de crédito durante a exposição e cobrança de dívida após o atraso.' },
   { path: 'solucoes/seguro-de-credito/', title: 'Seguro de Crédito Empresarial | Seguro para Crédito e Vendas a Prazo B2B | Hirayama Seguros',
     description: 'Seguro para crédito empresarial que protege vendas a prazo, define limites de crédito e cobre inadimplência. Seguro para vendas B2B com cobertura de até 90% e monitoramento contínuo.',
